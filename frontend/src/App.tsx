@@ -3,15 +3,14 @@ import AppHeader from './components/layout/AppHeader';
 import type { Task } from './features/tasks/types/task';
 import TaskList from './features/tasks/components/TaskList';
 import TaskDetails from './features/tasks/components/TaskDetails';
-
+import { useState } from 'react';
 
 function App() {
-
   // static data for testing
   const tasks: Task[] = [
     {
       id: 1,
-      title: 'Learn React Hooks',
+      title: 'React Hooks',
       description: 'Understand useState and useEffect',
       status: 'in_progress',
       created_at: '2026-11-25T08:00:00Z',
@@ -35,6 +34,8 @@ function App() {
     }
   ];
 
+  const [selectedTaskId, setSelectedTaskId] = useState<number | null>(tasks[0]?.id ?? null);
+  const selectedTask = tasks.find((task) => task.id === selectedTaskId) || null;
 
   return (
     <div className="app-shell">
@@ -42,11 +43,12 @@ function App() {
 
       <main className="task-workspace">
         <aside className="task-list-panel">
-          <TaskList tasks={tasks} selectedTaskId={1}></TaskList>
+          <TaskList tasks={tasks} selectedTaskId={selectedTaskId} onSelectTask={setSelectedTaskId}>
+          </TaskList>
         </aside>
 
         <section className="task-details-panel">
-          <TaskDetails task={tasks[0]}></TaskDetails>
+          <TaskDetails task={selectedTask}></TaskDetails>
         </section>
       </main>
     </div>

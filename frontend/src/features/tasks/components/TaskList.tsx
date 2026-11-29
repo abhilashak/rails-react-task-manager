@@ -1,9 +1,10 @@
 import type { Task } from "../types/task"
-import { Text, Badge } from "@fluentui/react-components";
+import { Badge } from "@fluentui/react-components";
 
 interface TaskListProps {
   tasks: Task[],
-  selectedTaskId: number
+  selectedTaskId: number | null,
+  onSelectTask: (taskId: number) => void
 }
 
 function TaskList(props: TaskListProps) {
@@ -14,7 +15,7 @@ function TaskList(props: TaskListProps) {
         <div key={task.id} className={`task-list-item ${task.id === props.selectedTaskId
           ? 'task-list-item--selected'
           : ''
-          }`}>
+          }`} onClick={() => props.onSelectTask(task.id)}>
           <h3>{task.title}</h3>
           <div className="task-list-item__meta">
             <p>{task.description}</p>

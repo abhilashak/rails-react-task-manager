@@ -1,5 +1,5 @@
 import type { Task } from "../types/task";
-import { Text, Badge, Button } from "@fluentui/react-components"
+import { Badge, Button } from "@fluentui/react-components"
 
 interface TaskDetailsProps {
   task: Task | null
