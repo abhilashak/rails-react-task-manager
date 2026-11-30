@@ -22,7 +22,7 @@ function LoginForm(props: setTasksProps) {
         "password": password
       }
     }
-    const data = loginRequest(params, setError);
+    const data = loginRequest(params);
     if (data) {
       props.setTasks(data);
       alert('Logged in successfully');

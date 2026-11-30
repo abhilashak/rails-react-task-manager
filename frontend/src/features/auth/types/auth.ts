@@ -1,29 +1,29 @@
 
-type Login = {
-  email: string,
-  password: string
+export interface LoginCredentials {
+  email: string;
+  password: string;
 }
 
-type User = {
+export interface AuthUser {
   id: number,
   email: string
 }
 
-type ResponseData = {
+export interface LoginResponseData {
   access_token: string,
   token_type: string,
   expires_in: number,
-  user: User
+  user: AuthUser
 }
 
-export type LoginRequest = {
-  login: Login
+export interface LoginRequest {
+  login: LoginCredentials
 }
 
-export type LoginResponse = {
-  data: ResponseData
+export interface LoginResponse {
+  data: LoginResponseData
 }
 
-export type LoginErrorResponse = {
+export interface LoginErrorResponse {
   errors: string[]
 }
