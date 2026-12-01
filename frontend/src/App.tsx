@@ -7,7 +7,7 @@ import { useState } from 'react';
 import LoginForm from "./features/auth/components/LoginForm";
 
 function App() {
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, _setTasks] = useState<Task[]>([]);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<number | null>(tasks[0]?.id ?? null);
   const selectedTask = tasks.find((task) => task.id === selectedTaskId) || null;

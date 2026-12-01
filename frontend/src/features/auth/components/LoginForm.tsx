@@ -52,6 +52,12 @@ function LoginForm(props: LoginFormProps) {
       <Field validationState="error">
         {error}
       </Field>
+
+      {loading && (
+        <Field validationState="success">
+          loading ...
+        </Field>
+      )}
     </form>
   );
 }
