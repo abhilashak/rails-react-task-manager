@@ -16,7 +16,7 @@ function App() {
       <AppHeader></AppHeader>
 
       <main className="login-form">
-        <LoginForm setTasks={setTasks}></LoginForm>
+        <LoginForm></LoginForm>
       </main>
 
       <main className="task-workspace">
