@@ -1,7 +1,7 @@
 
-import type { LoginRequest } from "../types/auth";
+import type { LoginRequest, LoginResponse } from "../types/auth";
 
-export async function loginRequest(args: LoginRequest) {
+export async function loginRequest(args: LoginRequest): Promise<LoginResponse> {
   const response = await fetch(import.meta.env['VITE_API_BASE_URL'] + "/api/v1/auth/login", {
     method: 'POST',
     headers: {
@@ -17,5 +17,5 @@ export async function loginRequest(args: LoginRequest) {
     throw new Error(data.errors[0] ?? 'Login Failed');
   }
 
-  return data;
+  return data as LoginResponse;
 }

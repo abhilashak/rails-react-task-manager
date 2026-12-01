@@ -8,27 +8,32 @@ import LoginForm from "./features/auth/components/LoginForm";
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [accessToken, setAccessToken] = useState<string | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<number | null>(tasks[0]?.id ?? null);
   const selectedTask = tasks.find((task) => task.id === selectedTaskId) || null;
 
   return (
     <div className="app-shell">
-      <AppHeader></AppHeader>
+      <AppHeader isAuthenticated={!!accessToken}></AppHeader>
 
-      <main className="login-form">
-        <LoginForm></LoginForm>
-      </main>
+      {!accessToken && (
+        <main className="login-form">
+          <LoginForm onLoginSuccess={setAccessToken}></LoginForm>
+        </main>
+      )}
 
-      <main className="task-workspace">
-        <aside className="task-list-panel">
-          <TaskList tasks={tasks} selectedTaskId={selectedTaskId} onSelectTask={setSelectedTaskId}>
-          </TaskList>
-        </aside>
+      {accessToken && (
+        <main className="task-workspace">
+          <aside className="task-list-panel">
+            <TaskList tasks={tasks} selectedTaskId={selectedTaskId} onSelectTask={setSelectedTaskId}>
+            </TaskList>
+          </aside>
 
-        <section className="task-details-panel">
-          <TaskDetails task={selectedTask}></TaskDetails>
-        </section>
-      </main>
+          <section className="task-details-panel">
+            <TaskDetails task={selectedTask}></TaskDetails>
+          </section>
+        </main>
+      )}
     </div>
   );
 }

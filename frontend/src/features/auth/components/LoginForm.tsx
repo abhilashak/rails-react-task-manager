@@ -3,13 +3,17 @@ import { useState } from "react";
 import { Button, Input, Field } from "@fluentui/react-components";
 import { loginRequest } from "../services/authService";
 
-function LoginForm() {
+interface LoginFormProps {
+  onLoginSuccess: (accessToken: string) => void;
+}
+
+function LoginForm(props: LoginFormProps) {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string[]>(['']);
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
 
-  const handleLogin = async (event: React.SubmitEvent) => {
+  const handleLogin = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setLoading(true);
@@ -23,9 +27,8 @@ function LoginForm() {
     }
 
     try {
-      await loginRequest(params);
-      alert('Logged in successfully');
-      // props.setTasks(data);
+      const response = await loginRequest(params);
+      props.onLoginSuccess(response.data.access_token);
     } catch (error) {
       setError([error instanceof Error ? error.message : "Something went wrong"])
     } finally {

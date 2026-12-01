@@ -1,6 +1,10 @@
 import { Button } from "@fluentui/react-components";
 
-function AppHeader() {
+interface AppHeaderProps {
+  isAuthenticated: boolean
+}
+
+function AppHeader(props: AppHeaderProps) {
 
   return (
     <header className="app-header">
@@ -9,9 +13,11 @@ function AppHeader() {
         <p>Manage your tasks efficiently</p>
       </div>
 
-      <Button appearance="primary">
-        Add Task
-      </Button>
+      {props.isAuthenticated && (
+        <Button appearance="primary">
+          Add Task
+        </Button>
+      )}
     </header>
   );
 }
