@@ -14,7 +14,7 @@ on:
       - "backend/**"
       - ".github/workflows/backend-ci.yml"
 
-  # workflow_dispatch:
+  workflow_dispatch:
 
 # minimum permissions required for this workflow
 permissions:
