@@ -24,7 +24,9 @@ function AddTaskForm(props: AddTaskFormProps) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
 
-  const handleAddTask = async () => {
+  const handleAddTask = async (event: React.SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
     const params: CreateTaskParams = {
       task: {
         title: title,
@@ -38,6 +40,8 @@ function AddTaskForm(props: AddTaskFormProps) {
       props.onTaskCreated(createdTask);
     } catch (error) {
       console.log(error);
+    } finally {
+      props.onClose();
     }
   }
 
