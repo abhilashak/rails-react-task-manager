@@ -25,7 +25,7 @@ export async function fetchTasks(accessToken: string): Promise<Task[]> {
 }
 
 export async function createTask(params: CreateTaskParams, accessToken:string): Promise<Task> {
-  const response = await fetch(import.meta.env['VITE_API_BASE_URL'] + "/api/va/tasks", {
+  const response = await fetch(import.meta.env['VITE_API_BASE_URL'] + "/api/v1/tasks", {
     method: "POST",
     headers: {
       'Content-Type': 'application/json',

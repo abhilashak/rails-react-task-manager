@@ -6,12 +6,15 @@ import TaskDetails from './features/tasks/components/TaskDetails';
 import { useState, useEffect } from 'react';
 import LoginForm from "./features/auth/components/LoginForm";
 import { fetchTasks } from "./features/tasks/services/taskService";
+import AddTaskForm from "./features/tasks/components/AddTaskForm";
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<number | null>(tasks[0]?.id ?? null);
   const selectedTask = tasks.find((task) => task.id === selectedTaskId) || null;
+  const loggedIn = !!accessToken;
+  const [openAddForm, setOpenAddForm] = useState(false);
 
   useEffect(() => {
     async function loadTasks() {
@@ -30,15 +33,21 @@ function App() {
 
   return (
     <div className="app-shell">
-      <AppHeader isAuthenticated={!!accessToken}></AppHeader>
+      <AppHeader isAuthenticated={loggedIn} onAddTask={setOpenAddForm}></AppHeader>
 
-      {!accessToken && (
+      {loggedIn && openAddForm && (
+        <main className="add-task-form">
+          <AddTaskForm open={openAddForm} onClose={() => setOpenAddForm(false)}></AddTaskForm>
+        </main>
+      )}
+
+      {!loggedIn && (
         <main className="login-form">
           <LoginForm onLoginSuccess={setAccessToken}></LoginForm>
         </main>
       )}
 
-      {accessToken && (
+      {loggedIn && (
         <main className="task-workspace">
           <aside className="task-list-panel">
             <TaskList tasks={tasks} selectedTaskId={selectedTaskId} onSelectTask={setSelectedTaskId}>

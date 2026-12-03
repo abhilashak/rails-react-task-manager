@@ -1,7 +1,8 @@
 import { Button } from "@fluentui/react-components";
 
 interface AppHeaderProps {
-  isAuthenticated: boolean
+  isAuthenticated: boolean,
+  onAddTask: (addTask: boolean) => void
 }
 
 function AppHeader(props: AppHeaderProps) {
@@ -14,7 +15,7 @@ function AppHeader(props: AppHeaderProps) {
       </div>
 
       {props.isAuthenticated && (
-        <Button appearance="primary">
+        <Button appearance="primary" onClick={() => props.onAddTask(true)}>
           Add Task
         </Button>
       )}
