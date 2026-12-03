@@ -1,0 +1,26 @@
+import type { Task } from "../types/task";
+
+interface TaskResponse {
+  data: Task[]
+}
+
+export async function fetchTasks(accessToken: string): Promise<Task[]> {
+
+  const response = await fetch(import.meta.env['VITE_API_BASE_URL'] + "/api/v1/tasks", {
+    method: "GET",
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + accessToken
+    },
+    // Essential for receiving and sending session cookies cross-origin
+    credentials: 'include'
+  });
+
+  if(!response.ok) {
+    throw new Error("Failed to load tasks");
+  }
+
+  const result: TaskResponse = await response.json();
+
+  return result.data;
+}
