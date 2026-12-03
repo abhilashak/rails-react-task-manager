@@ -31,13 +31,18 @@ function App() {
     loadTasks();
   }, [accessToken]);
 
+  const onTaskCreated = (task: Task) => setTasks([task, ...tasks]);
+
   return (
     <div className="app-shell">
       <AppHeader isAuthenticated={loggedIn} onAddTask={setOpenAddForm}></AppHeader>
 
       {loggedIn && openAddForm && (
         <main className="add-task-form">
-          <AddTaskForm open={openAddForm} onClose={() => setOpenAddForm(false)}></AddTaskForm>
+          <AddTaskForm open={openAddForm}
+            onClose={() => setOpenAddForm(false)}
+            accessToken={accessToken}
+            onTaskCreated={onTaskCreated}></AddTaskForm>
         </main>
       )}
 
