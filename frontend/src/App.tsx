@@ -31,7 +31,10 @@ function App() {
     loadTasks();
   }, [accessToken]);
 
-  const onTaskCreated = (task: Task) => setTasks([task, ...tasks]);
+  const onTaskCreated = (task: Task) => {
+    setTasks([task, ...tasks]);
+    setSelectedTaskId(task.id);
+  }
 
   return (
     <div className="app-shell">
