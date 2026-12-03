@@ -8,3 +8,11 @@ export type Task = {
   created_at: string,
   updated_at: string
 }
+
+export type CreateTaskParams = {
+  task: {
+    title: string,
+    description: string | null,
+    status: TaskStatus,
+  }
+}
