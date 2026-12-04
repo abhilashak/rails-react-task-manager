@@ -18,11 +18,12 @@ function App() {
 
   useEffect(() => {
     async function loadTasks() {
-      if (!accessToken) return;
+      if (!loggedIn) return;
 
       try {
         const tasks = await fetchTasks(accessToken);
         setTasks(tasks);
+        setSelectedTaskId(tasks[0]?.id);
       } catch (error) {
         console.log("Failed to load tasks: ", error);
       }
