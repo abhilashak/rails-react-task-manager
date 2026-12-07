@@ -43,3 +43,7 @@ export async function createTask(params: CreateTaskParams, accessToken:string): 
 
   return result.data;
 }
+
+// export async function deleteTask(id: number): Promise<T> {
+//   const response = fetch(import.meta.env['VITE_API_BASE_URL'] + "/api/v1/tasks")
+// }

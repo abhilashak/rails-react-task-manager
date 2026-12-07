@@ -9,6 +9,7 @@ import { fetchTasks } from "./features/tasks/services/taskService";
 import AddTaskForm from "./features/tasks/components/AddTaskForm";
 
 function App() {
+  const [error, setError] = useState<string | null>(null);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<number | null>(tasks[0]?.id ?? null);
@@ -39,20 +40,21 @@ function App() {
 
   return (
     <div className="app-shell">
-      <AppHeader isAuthenticated={loggedIn} onAddTask={setOpenAddForm}></AppHeader>
+      <AppHeader isAuthenticated={loggedIn} onAddTask={setOpenAddForm} error={error}></AppHeader>
 
       {loggedIn && openAddForm && (
         <main className="add-task-form">
           <AddTaskForm open={openAddForm}
             onClose={() => setOpenAddForm(false)}
             accessToken={accessToken}
-            onTaskCreated={onTaskCreated}></AddTaskForm>
+            onTaskCreated={onTaskCreated}
+            setError={setError}></AddTaskForm>
         </main>
       )}
 
       {!loggedIn && (
         <main className="login-form">
-          <LoginForm onLoginSuccess={setAccessToken}></LoginForm>
+          <LoginForm onLoginSuccess={setAccessToken} setError={setError}></LoginForm>
         </main>
       )}
 

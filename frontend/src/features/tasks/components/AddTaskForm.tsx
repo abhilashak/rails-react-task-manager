@@ -17,14 +17,14 @@ interface AddTaskFormProps {
   open: boolean,
   onClose: () => void,
   accessToken: string,
-  onTaskCreated: (task: Task) => void
+  onTaskCreated: (task: Task) => void,
+  setError: (error: string | null) => void
 }
 
 function AddTaskForm(props: AddTaskFormProps) {
   const [title, setTitle] = useState<string>('');
   const [description, setDescription] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
-  const [error, setError] = useState<string | null>(null);
 
   const handleAddTask = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -45,7 +45,7 @@ function AddTaskForm(props: AddTaskFormProps) {
       setTitle("");
       setDescription("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create the Task");
+      props.setError(err instanceof Error ? err.message : "Failed to create the Task")
     } finally {
       props.onClose();
       setLoading(false);
@@ -80,8 +80,6 @@ function AddTaskForm(props: AddTaskFormProps) {
                   rows={4}
                   onChange={(e) => setDescription(e.target.value)} />
               </Field>
-
-              {error && <p role="alert"></p>}
 
               <div className="add-task-form__actions">
                 <Button type="button" onClick={props.onClose}>
