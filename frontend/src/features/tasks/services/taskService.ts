@@ -56,6 +56,4 @@ export async function deleteTask(id: number, accessToken: string): Promise<void>
   if(!response.ok) {
     throw new Error("Failed to delete the task");
   }
-
-  return response.json();
 }

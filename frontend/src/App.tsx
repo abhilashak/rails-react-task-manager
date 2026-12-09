@@ -38,6 +38,12 @@ function App() {
     setSelectedTaskId(task.id);
   }
 
+  const onTaskDeleted = (deletedTask: Task) => {
+    let filteredTasks = tasks.filter((t) => t.id !== deletedTask.id);
+    setTasks(filteredTasks);
+    setSelectedTaskId(filteredTasks[0].id);
+  }
+
   return (
     <div className="app-shell">
       <AppHeader isAuthenticated={loggedIn}
@@ -76,7 +82,8 @@ function App() {
           <section className="task-details-panel">
             <TaskDetails task={selectedTask}
               accessToken={accessToken}
-              setError={setError}>
+              setError={setError}
+              onTaskDeleted={onTaskDeleted}>
             </TaskDetails>
           </section>
         </main>

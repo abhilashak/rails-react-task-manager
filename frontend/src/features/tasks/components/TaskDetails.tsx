@@ -6,7 +6,8 @@ import { deleteTask } from "../services/taskService";
 interface TaskDetailsProps {
   task: Task | null,
   accessToken: string,
-  setError: (error: string | null) => void
+  setError: (error: string | null) => void,
+  onTaskDeleted: (task: Task) => void
 }
 
 function TaskDetails(props: TaskDetailsProps) {
@@ -22,9 +23,11 @@ function TaskDetails(props: TaskDetailsProps) {
 
   function handleDelete(id: number) {
     if (!confirm("Delete this task?")) return;
+    if (!task) return;
 
     try {
       deleteTask(id, props.accessToken);
+      props.onTaskDeleted(task);
     } catch (error) {
       props.setError("Unable to delete the task");
     }
