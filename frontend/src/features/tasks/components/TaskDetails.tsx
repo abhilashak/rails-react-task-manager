@@ -1,8 +1,12 @@
 import type { Task } from "../types/task";
-import { Badge, Button } from "@fluentui/react-components"
+import { Badge, Button } from "@fluentui/react-components";
+import { Edit20Regular, Delete20Regular } from "@fluentui/react-icons";
+import { deleteTask } from "../services/taskService";
 
 interface TaskDetailsProps {
-  task: Task | null
+  task: Task | null,
+  accessToken: string,
+  setError: (error: string | null) => void
 }
 
 function TaskDetails(props: TaskDetailsProps) {
@@ -16,6 +20,16 @@ function TaskDetails(props: TaskDetailsProps) {
     );
   }
 
+  function handleDelete(id: number) {
+    if (!confirm("Delete this task?")) return;
+
+    try {
+      deleteTask(id, props.accessToken);
+    } catch (error) {
+      props.setError("Unable to delete the task");
+    }
+  }
+
   return (
     <div className="task-details">
       <h2>{task.title}</h2>
@@ -27,8 +41,10 @@ function TaskDetails(props: TaskDetailsProps) {
       </div>
 
       <div className="task-details__actions">
-        <Button appearance="secondary">Edit</Button>
-        <Button appearance="secondary">Delete</Button>
+        <Button size="small" icon={<Edit20Regular />}>Edit</Button>
+        <Button size="small"
+          icon={<Delete20Regular />}
+          onClick={() => handleDelete(task.id)}>Delete</Button>
       </div>
     </div>
   );

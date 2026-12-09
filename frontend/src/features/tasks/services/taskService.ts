@@ -44,6 +44,18 @@ export async function createTask(params: CreateTaskParams, accessToken:string): 
   return result.data;
 }
 
-// export async function deleteTask(id: number): Promise<T> {
-//   const response = fetch(import.meta.env['VITE_API_BASE_URL'] + "/api/v1/tasks")
-// }
+export async function deleteTask(id: number, accessToken: string): Promise<void> {
+  const response = await fetch(import.meta.env['VITE_API_BASE_URL'] + `/api/v1/tasks/${id}`, {
+    method: "DELETE",
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + accessToken
+    }
+  });
+
+  if(!response.ok) {
+    throw new Error("Failed to delete the task");
+  }
+
+  return response.json();
+}

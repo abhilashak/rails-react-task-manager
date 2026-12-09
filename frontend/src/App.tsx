@@ -40,7 +40,10 @@ function App() {
 
   return (
     <div className="app-shell">
-      <AppHeader isAuthenticated={loggedIn} onAddTask={setOpenAddForm} error={error}></AppHeader>
+      <AppHeader isAuthenticated={loggedIn}
+        onAddTask={setOpenAddForm}
+        error={error}>
+      </AppHeader>
 
       {loggedIn && openAddForm && (
         <main className="add-task-form">
@@ -48,25 +51,33 @@ function App() {
             onClose={() => setOpenAddForm(false)}
             accessToken={accessToken}
             onTaskCreated={onTaskCreated}
-            setError={setError}></AddTaskForm>
+            setError={setError}>
+          </AddTaskForm>
         </main>
       )}
 
       {!loggedIn && (
         <main className="login-form">
-          <LoginForm onLoginSuccess={setAccessToken} setError={setError}></LoginForm>
+          <LoginForm onLoginSuccess={setAccessToken}
+            setError={setError}>
+          </LoginForm>
         </main>
       )}
 
       {loggedIn && (
         <main className="task-workspace">
           <aside className="task-list-panel">
-            <TaskList tasks={tasks} selectedTaskId={selectedTaskId} onSelectTask={setSelectedTaskId}>
+            <TaskList tasks={tasks}
+              selectedTaskId={selectedTaskId}
+              onSelectTask={setSelectedTaskId}>
             </TaskList>
           </aside>
 
           <section className="task-details-panel">
-            <TaskDetails task={selectedTask}></TaskDetails>
+            <TaskDetails task={selectedTask}
+              accessToken={accessToken}
+              setError={setError}>
+            </TaskDetails>
           </section>
         </main>
       )}
