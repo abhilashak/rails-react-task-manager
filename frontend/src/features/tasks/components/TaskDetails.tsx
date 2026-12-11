@@ -7,7 +7,8 @@ interface TaskDetailsProps {
   task: Task | null,
   accessToken: string,
   setError: (error: string | null) => void,
-  onTaskDeleted: (task: Task) => void
+  onTaskDeleted: (task: Task) => void,
+  handleEdit: (task: Task) => void
 }
 
 function TaskDetails(props: TaskDetailsProps) {
@@ -44,7 +45,10 @@ function TaskDetails(props: TaskDetailsProps) {
       </div>
 
       <div className="task-details__actions">
-        <Button size="small" icon={<Edit20Regular />}>Edit</Button>
+        <Button size="small"
+          icon={<Edit20Regular />}
+          onClick={() => props.handleEdit(task)}>Edit</Button>
+
         <Button size="small"
           icon={<Delete20Regular />}
           onClick={() => handleDelete(task.id)}>Delete</Button>

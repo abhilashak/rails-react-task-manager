@@ -11,6 +11,7 @@ import AddTaskForm from "./features/tasks/components/AddTaskForm";
 function App() {
   const [error, setError] = useState<string | null>(null);
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [editedTask, setEditedTask] = useState<Task | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<number | null>(tasks[0]?.id ?? null);
   const selectedTask = tasks.find((task) => task.id === selectedTaskId) || null;
@@ -44,6 +45,15 @@ function App() {
     setSelectedTaskId(filteredTasks[0].id);
   }
 
+  function handleEdit(task: Task) {
+    setEditedTask(task);
+    setOpenAddForm(true);
+  }
+
+  const onUpdateTask = (task: Task) => {
+    setTasks(tasks => tasks.map((t) => task.id === t.id ? task : t))
+  }
+
   return (
     <div className="app-shell">
       <AppHeader isAuthenticated={loggedIn}
@@ -57,7 +67,9 @@ function App() {
             onClose={() => setOpenAddForm(false)}
             accessToken={accessToken}
             onTaskCreated={onTaskCreated}
-            setError={setError}>
+            editedTask={editedTask}
+            setError={setError}
+            onUpdateTask={onUpdateTask}>
           </AddTaskForm>
         </main>
       )}
@@ -83,7 +95,8 @@ function App() {
             <TaskDetails task={selectedTask}
               accessToken={accessToken}
               setError={setError}
-              onTaskDeleted={onTaskDeleted}>
+              onTaskDeleted={onTaskDeleted}
+              handleEdit={handleEdit}>
             </TaskDetails>
           </section>
         </main>

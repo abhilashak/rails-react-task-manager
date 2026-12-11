@@ -1,4 +1,4 @@
-import type { Task, CreateTaskParams } from "../types/task";
+import type { Task, CreateTaskParams, EditTaskPrams } from "../types/task";
 
 interface TaskResponse {
   data: Task[]
@@ -38,7 +38,27 @@ export async function createTask(params: CreateTaskParams, accessToken:string): 
   const result = await response.json();
 
   if(!response.ok) {
-    throw new Error(result.errors.join(", ") ?? "Failed to create task");
+    throw new Error(result.errors.join(", "));
+  }
+
+  return result.data;
+}
+
+export async function editTask(params: EditTaskPrams, accessToken: string): Promise<Task> {
+  const response = await fetch(import.meta.env['VITE_API_BASE_URL'] + "/api/v1/tasks", {
+    method: "PATCH",
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + accessToken
+    },
+    credentials: 'include',
+    body: JSON.stringify(params)
+  });
+
+  const result = await response.json();
+
+  if(!response.ok) {
+    throw new Error(result.errors.join(", "));
   }
 
   return result.data;

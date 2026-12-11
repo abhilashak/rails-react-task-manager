@@ -16,3 +16,9 @@ export type CreateTaskParams = {
     status: TaskStatus,
   }
 }
+
+export type EditTaskPrams = CreateTaskParams & {
+  task: {
+    id: number
+  }
+}

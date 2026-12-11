@@ -10,38 +10,52 @@ import {
   Input,
   Field
 } from "@fluentui/react-components";
-import { createTask } from "./../services/taskService";
-import type { Task, CreateTaskParams } from "../types/task";
+import { createTask, editTask } from "./../services/taskService";
+import type { Task, CreateTaskParams, EditTaskPrams } from "../types/task";
 
 interface AddTaskFormProps {
   open: boolean,
   onClose: () => void,
   accessToken: string,
   onTaskCreated: (task: Task) => void,
-  setError: (error: string | null) => void
+  setError: (error: string | null) => void,
+  editedTask: Task | null,
+  onUpdateTask: (task: Task) => void
 }
 
 function AddTaskForm(props: AddTaskFormProps) {
-  const [title, setTitle] = useState<string>('');
-  const [description, setDescription] = useState<string>('');
+  const [title, setTitle] = useState<string>(props.editedTask ? props.editedTask.title : '');
+  const [description, setDescription] = useState<string | null>(props.editedTask ? props.editedTask.description : '');
   const [loading, setLoading] = useState<boolean>(false);
 
-  const handleAddTask = async (event: React.SubmitEvent<HTMLFormElement>) => {
+  const handleAddEditTask = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setLoading(true);
 
-    const params: CreateTaskParams = {
-      task: {
-        title: title.trim(),
-        description: description.trim() || null,
-        status: 'pending'
-      }
+    const taskData = {
+      title: title.trim(),
+      description: description?.trim() || null,
+      status: 'pending' as const
     }
 
     try {
-      const createdTask = await createTask(params, props.accessToken);
-      props.onTaskCreated(createdTask);
+      if (props.editedTask) {
+        const params: EditTaskPrams = {
+          task: {
+            ...taskData,
+            id: props.editedTask.id
+          }
+        };
+        const editedTask = await editTask(params, props.accessToken);
+
+      } else {
+        const params: CreateTaskParams = {
+          task: taskData
+        }
+        const createdTask = await createTask(params, props.accessToken);
+        props.onTaskCreated(createdTask);
+      }
       setTitle("");
       setDescription("");
     } catch (err) {
@@ -59,8 +73,8 @@ function AddTaskForm(props: AddTaskFormProps) {
           <DialogTitle></DialogTitle>
 
           <DialogContent>
-            <form className="add-task-form" onSubmit={handleAddTask}>
-              <h2>Add a New Task</h2>
+            <form className="add-task-form" onSubmit={handleAddEditTask}>
+              <h2>{props.editedTask ? 'Edit Task' : 'Add a New Task'}</h2>
 
               <Field label="Task title" required>
                 <Input
@@ -75,7 +89,7 @@ function AddTaskForm(props: AddTaskFormProps) {
                 <Textarea
                   className="add-task-form__input"
                   name="description"
-                  value={description}
+                  value={description ?? undefined}
                   placeholder="Enter task description"
                   rows={4}
                   onChange={(e) => setDescription(e.target.value)} />
