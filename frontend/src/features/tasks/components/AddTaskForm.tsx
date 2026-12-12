@@ -48,7 +48,7 @@ function AddTaskForm(props: AddTaskFormProps) {
           }
         };
         const editedTask = await editTask(params, props.accessToken);
-
+        props.onUpdateTask(editedTask);
       } else {
         const params: CreateTaskParams = {
           task: taskData
