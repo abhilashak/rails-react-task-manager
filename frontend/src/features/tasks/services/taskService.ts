@@ -45,7 +45,7 @@ export async function createTask(params: CreateTaskParams, accessToken:string): 
 }
 
 export async function editTask(params: EditTaskPrams, accessToken: string): Promise<Task> {
-  const response = await fetch(import.meta.env['VITE_API_BASE_URL'] + "/api/v1/tasks", {
+  const response = await fetch(import.meta.env['VITE_API_BASE_URL'] + "/api/v1/tasks/" + params.task.id, {
     method: "PATCH",
     headers: {
       'Content-Type': 'application/json',
