@@ -22,12 +22,12 @@ function TaskDetails(props: TaskDetailsProps) {
     );
   }
 
-  function handleDelete(id: number) {
+  async function handleDelete(id: number) {
     if (!confirm("Delete this task?")) return;
     if (!task) return;
 
     try {
-      deleteTask(id, props.accessToken);
+      await deleteTask(id, props.accessToken);
       props.onTaskDeleted(task);
     } catch (error) {
       props.setError("Unable to delete the task");

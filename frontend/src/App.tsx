@@ -42,7 +42,7 @@ function App() {
   const onTaskDeleted = (deletedTask: Task) => {
     let filteredTasks = tasks.filter((t) => t.id !== deletedTask.id);
     setTasks(filteredTasks);
-    setSelectedTaskId(filteredTasks[0].id);
+    setSelectedTaskId(filteredTasks[0]?.id ?? null);
   }
 
   function handleEdit(task: Task) {
