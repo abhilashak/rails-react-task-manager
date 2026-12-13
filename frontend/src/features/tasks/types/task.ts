@@ -17,7 +17,7 @@ export type CreateTaskParams = {
   }
 }
 
-export type EditTaskPrams = CreateTaskParams & {
+export type EditTaskParams = CreateTaskParams & {
   task: {
     id: number
   }

@@ -11,7 +11,7 @@ import {
   Field
 } from "@fluentui/react-components";
 import { createTask, editTask } from "./../services/taskService";
-import type { Task, CreateTaskParams, EditTaskPrams } from "../types/task";
+import type { Task, CreateTaskParams, EditTaskParams } from "../types/task";
 
 interface AddTaskFormProps {
   open: boolean,
@@ -41,7 +41,7 @@ function AddTaskForm(props: AddTaskFormProps) {
 
     try {
       if (props.editedTask) {
-        const params: EditTaskPrams = {
+        const params: EditTaskParams = {
           task: {
             ...taskData,
             id: props.editedTask.id

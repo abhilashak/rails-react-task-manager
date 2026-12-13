@@ -1,4 +1,4 @@
-import type { Task, CreateTaskParams, EditTaskPrams } from "../types/task";
+import type { Task, CreateTaskParams, EditTaskParams } from "../types/task";
 
 interface TaskResponse {
   data: Task[]
@@ -44,7 +44,7 @@ export async function createTask(params: CreateTaskParams, accessToken:string): 
   return result.data;
 }
 
-export async function editTask(params: EditTaskPrams, accessToken: string): Promise<Task> {
+export async function editTask(params: EditTaskParams, accessToken: string): Promise<Task> {
   const response = await fetch(import.meta.env['VITE_API_BASE_URL'] + "/api/v1/tasks/" + params.task.id, {
     method: "PATCH",
     headers: {
