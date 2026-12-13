@@ -51,7 +51,6 @@ export async function editTask(params: EditTaskPrams, accessToken: string): Prom
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + accessToken
     },
-    credentials: 'include',
     body: JSON.stringify(params)
   });
 

@@ -54,6 +54,11 @@ function App() {
     setTasks(tasks => tasks.map((t) => task.id === t.id ? task : t))
   }
 
+  const handleCloseForm = () => {
+    setOpenAddForm(false);
+    setEditedTask(null);
+  }
+
   return (
     <div className="app-shell">
       <AppHeader isAuthenticated={loggedIn}
@@ -64,7 +69,7 @@ function App() {
       {loggedIn && openAddForm && (
         <main className="add-task-form">
           <AddTaskForm open={openAddForm}
-            onClose={() => setOpenAddForm(false)}
+            onClose={handleCloseForm}
             accessToken={accessToken}
             onTaskCreated={onTaskCreated}
             editedTask={editedTask}

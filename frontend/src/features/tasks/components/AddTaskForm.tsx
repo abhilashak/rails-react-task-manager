@@ -58,10 +58,10 @@ function AddTaskForm(props: AddTaskFormProps) {
       }
       setTitle("");
       setDescription("");
+      props.onClose();
     } catch (err) {
       props.setError(err instanceof Error ? err.message : "Failed to create the Task")
     } finally {
-      props.onClose();
       setLoading(false);
     }
   }
