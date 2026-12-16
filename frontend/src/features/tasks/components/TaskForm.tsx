@@ -13,7 +13,7 @@ import {
 import { createTask, editTask } from "./../services/taskService";
 import type { Task, CreateTaskParams, EditTaskParams } from "../types/task";
 
-interface AddTaskFormProps {
+interface TaskFormProps {
   open: boolean,
   onClose: () => void,
   accessToken: string,
@@ -23,7 +23,7 @@ interface AddTaskFormProps {
   onUpdateTask: (task: Task) => void
 }
 
-function AddTaskForm(props: AddTaskFormProps) {
+function TaskForm(props: TaskFormProps) {
   const [title, setTitle] = useState<string>(props.editedTask ? props.editedTask.title : '');
   const [description, setDescription] = useState<string | null>(props.editedTask ? props.editedTask.description : '');
   const [loading, setLoading] = useState<boolean>(false);
@@ -112,4 +112,4 @@ function AddTaskForm(props: AddTaskFormProps) {
   );
 }
 
-export default AddTaskForm;
+export default TaskForm;

@@ -6,7 +6,7 @@ import TaskDetails from './features/tasks/components/TaskDetails';
 import { useState, useEffect } from 'react';
 import LoginForm from "./features/auth/components/LoginForm";
 import { fetchTasks } from "./features/tasks/services/taskService";
-import AddTaskForm from "./features/tasks/components/AddTaskForm";
+import TaskForm from "./features/tasks/components/TaskForm";
 
 function App() {
   const [error, setError] = useState<string | null>(null);
@@ -68,14 +68,14 @@ function App() {
 
       {loggedIn && openAddForm && (
         <main className="add-task-form">
-          <AddTaskForm open={openAddForm}
+          <TaskForm open={openAddForm}
             onClose={handleCloseForm}
             accessToken={accessToken}
             onTaskCreated={onTaskCreated}
             editedTask={editedTask}
             setError={setError}
             onUpdateTask={onUpdateTask}>
-          </AddTaskForm>
+          </TaskForm>
         </main>
       )}
 
